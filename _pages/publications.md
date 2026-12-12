@@ -1,17 +1,20 @@
 ---
-layout: archive
-title: "Selected Publications"
+layout: page
 permalink: /publications/
-author_profile: true
+title: publications
+description: In reverse chronological order.
+nav: true
+nav_order: 2
 ---
 
+<!-- _pages/publications.md: the list is generated from _bibliography/papers.bib -->
 
-{% if author.googlescholar %}
-  You can also find my articles on <u><a href="{{author.googlescholar}}">my Google Scholar profile</a>.</u>
-{% endif %}
+You can also find my articles on [Google Scholar](https://scholar.google.com/citations?user=aeqLx1YAAAAJ&hl=en).
 
-{% include base_path %}
+{% include bib_search.liquid %}
 
-{% for post in site.publications reversed %}
-  {% include pub-list-item.html %}
-{% endfor %}
+<div class="publications">
+
+{% bibliography %}
+
+</div>

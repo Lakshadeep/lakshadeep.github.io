@@ -1,0 +1,120 @@
+# CV shown at /cv/. Uses the RenderCV layout of the al-folio starter.
+cv:
+  name: Lakshadeep Naik
+  label: Postdoctoral researcher
+  location: Stockholm, Sweden
+  website: https://lakshadeep.github.io
+  summary: Postdoctoral researcher in the Division of Robotics, Perception and Learning (RPL) at KTH Royal Institute of Technology, working on robot learning for mobile manipulation.
+
+  social_networks:
+    - network: GitHub
+      username: Lakshadeep
+    - network: LinkedIn
+      username: lakshadeepnaik
+
+  sections:
+    Education:
+      - institution: University of Southern Denmark
+        location: Odense, Denmark
+        area: Robotics
+        studyType: PhD
+        start_date: 2021
+        end_date: 2024
+        highlights:
+          - "Thesis: Pre-grasp planning for time-efficient and robust mobile manipulation"
+          - "Supervisor: Prof. Norbert Krüger"
+
+      - institution: Hochschule Bonn-Rhein-Sieg
+        location: Sankt Augustin, Germany
+        area: Autonomous Systems
+        studyType: MS
+        date: 2019
+
+      - institution: National Institute of Technology Goa
+        location: Goa, India
+        area: Electronics and Communication Engineering
+        studyType: BTech
+        date: 2015
+
+    Experience:
+      - company: Division of Robotics, Perception and Learning (RPL), KTH Royal Institute of Technology
+        position: Postdoctoral researcher
+        location: Stockholm, Sweden
+        start_date: 2025
+        summary: Research in mobile manipulation and robot learning; teaching in reinforcement learning. Supervisor Prof. Danica Kragic.
+
+      - company: SDU Robotics, University of Southern Denmark
+        position: Research assistant and postdoc
+        location: Odense, Denmark
+        start_date: 2021-07
+        end_date: 2024-12
+        summary: Part of the Fluently project. Supervisor Prof. Norbert Krüger.
+
+      - company: SDU Robotics, University of Southern Denmark
+        position: PhD student
+        location: Odense, Denmark
+        start_date: 2021-04
+        end_date: 2024-06
+        summary: Research and development of a robot for cleaning cafeteria tables. Supervisor Prof. Norbert Krüger.
+
+      - company: SDU Robotics, University of Southern Denmark
+        position: Research assistant
+        location: Odense, Denmark
+        date: 2020
+        summary: Research and development of drink serving and plant watering robots. Supervisor Prof. Norbert Krüger.
+
+      - company: Autonomous Systems Group, Hochschule Bonn-Rhein-Sieg
+        position: Research staff
+        location: Sankt Augustin, Germany
+        start_date: 2018
+        end_date: 2019
+        summary: Research and development of topological navigation for indoor robots using semantic maps. Supervisor Prof. Erwin Prassler.
+
+      - company: Autonomous Systems Group, Hochschule Bonn-Rhein-Sieg
+        position: Student research assistant
+        location: Sankt Augustin, Germany
+        start_date: 2017
+        end_date: 2018
+        summary: Research and development of semantic mapping using OpenStreetMap for indoor robot navigation. Supervisor Prof. Erwin Prassler.
+
+      - company: National Institute of Oceanography
+        position: Project assistant
+        location: Goa, India
+        date: 2016
+        summary: Software development for autonomous marine robots. Supervisor Pramod Kumar Maurya.
+
+      - company: Vacation Labs
+        position: Software developer
+        date: 2015
+        summary: Backend development using Ruby on Rails.
+
+    Awards:
+      - title: Best Mobile Manipulation Paper Award finalist
+        date: 2024
+        awarder: IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)
+
+      - title: Outstanding Manipulation Paper Award finalist
+        date: 2022
+        awarder: IEEE International Conference on Robotics and Automation (ICRA)
+        summary: One of three finalists.
+
+    Skills:
+      - name: Robotics
+        keywords: "Mobile manipulation, vision, navigation, human-robot interaction"
+      - name: Programming
+        keywords: "C++, Python"
+      - name: Tools
+        keywords: "ROS, PyTorch, Git, Docker"
+
+    Editorial roles:
+      - bullet: Associate Editor, IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)
+
+    Reviewing:
+      - bullet: IEEE Robotics and Automation Letters (RA-L)
+      - bullet: ACM Transactions on Human-Robot Interaction (THRI)
+      - bullet: Autonomous Robots (Springer)
+      - bullet: "Robotics: Science and Systems (RSS)"
+      - bullet: IEEE International Conference on Robotics and Automation (ICRA)
+      - bullet: IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)
+      - bullet: IEEE International Conference on Robot and Human Interactive Communication (RO-MAN)
+      - bullet: IEEE International Conference on Automation Science and Engineering (CASE)

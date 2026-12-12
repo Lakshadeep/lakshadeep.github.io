@@ -1,0 +1,5 @@
+# Links for co-authors in the publication list. Add entries like:
+# "kruger":
+#   - firstname: ["N.", "Norbert"]
+#     url: https://example.org
+{}

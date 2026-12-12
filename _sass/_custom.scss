@@ -1,0 +1,635 @@
+/*******************************************************************************
+ * Personal touches on top of al-folio: sky blue, yellow and magenta.
+ * Loaded last from assets/css/main.scss, so these rules win over the theme.
+ ******************************************************************************/
+
+:root {
+  --lk-sky: #38b6e8;
+  --lk-yellow: #ffcf33;
+  --lk-magenta: #c2188f;
+  --lk-highlight-from: 62%;
+
+  --global-footer-bg-color: #f5f6f8;
+  --global-footer-text-color: #6b7480;
+  --global-footer-link-color: #101418;
+
+  --global-theme-color: #c2188f;
+  --global-hover-color: #c2188f;
+}
+
+html[data-theme="dark"] {
+  --lk-highlight-from: 86%;
+
+  --global-theme-color: #38b6e8;
+  --global-hover-color: #38b6e8;
+}
+
+// Three-colour stripe across the top of every page
+#navbar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--lk-sky) 0 33.33%,
+    var(--lk-yellow) 33.33% 66.66%,
+    var(--lk-magenta) 66.66% 100%
+  );
+}
+
+// Yellow highlighter under the first name on the home page
+.post-header .post-title .font-weight-bold {
+  background: linear-gradient(
+    transparent var(--lk-highlight-from),
+    var(--lk-yellow) var(--lk-highlight-from),
+    var(--lk-yellow) 94%,
+    transparent 94%
+  );
+  padding: 0 0.12em;
+  margin-left: -0.12em;
+}
+
+// Coloured marker in front of section headings
+.post > article > h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 2.5rem;
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 3px;
+    background: var(--lk-magenta);
+  }
+
+  &:nth-of-type(3n + 2)::before {
+    background: var(--lk-sky);
+  }
+
+  &:nth-of-type(3n)::before {
+    background: var(--lk-yellow);
+  }
+}
+
+// Profile photo with offset colour blocks
+.profile {
+  figure {
+    position: relative;
+    z-index: 0;
+    margin: 14px 16px 0 14px;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 4px;
+    }
+
+    &::before {
+      right: -16px;
+      bottom: -16px;
+      width: 78%;
+      height: 78%;
+      background: var(--lk-sky);
+    }
+
+    &::after {
+      left: -14px;
+      top: -14px;
+      width: 22%;
+      aspect-ratio: 1;
+      background: var(--lk-yellow);
+    }
+  }
+
+  img {
+    display: block;
+  }
+
+  .more-info {
+    margin-top: 1.9rem;
+    margin-left: 14px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--global-text-color-light);
+  }
+}
+
+// Award button on publications
+.publications ol.bibliography li .links a.award.btn {
+  background: var(--lk-yellow);
+  border-color: var(--lk-yellow);
+  color: #101418;
+  font-weight: 500;
+
+  &:hover {
+    color: #101418;
+    border-color: #101418;
+  }
+}
+
+// Simple dated lists used on the teaching, service and talks pages
+.dated-list {
+  list-style: none;
+  padding: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
+  .when {
+    font-weight: 500;
+  }
+
+  .what small {
+    display: block;
+    color: var(--global-text-color-light);
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .dated-list li {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}
+
+// Publication list: larger thumbnail, text uses the remaining width
+.publications ol.bibliography li {
+  margin-bottom: 1.75rem;
+
+  .preview {
+    width: 100%;
+  }
+}
+
+@media (min-width: 576px) {
+  .publications ol.bibliography li .row > .abbr {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+
+  .publications ol.bibliography li .row > .abbr + div {
+    flex: 0 0 75%;
+    max-width: 75%;
+  }
+}
+
+// Smaller social icons at the bottom of the home page
+.social .contact-icons {
+  font-size: 2.1rem;
+
+  a {
+    margin: 0 0.3rem;
+  }
+}
+
+// Research cards: calmer titles
+.projects .card {
+  .card-title {
+    font-size: 1.15rem;
+    line-height: 1.3;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-text {
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+}
+
+// CV section headings
+.post .card h3.card-title {
+  font-size: 1.4rem;
+}
+
+// Embedded videos fill the text column at 16:9
+.post article iframe {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 1rem auto;
+  border: 0;
+}
+
+footer.fixed-bottom,
+footer.sticky-bottom {
+  border-top: 1px solid var(--global-divider-color);
+}
+
+// CV page: the theme's list markup needs its own layout here
+.post .card {
+  .list-group {
+    list-style: none;
+    margin: 0;
+    padding-left: 0;
+  }
+
+  .list-group-item {
+    list-style: none;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--global-divider-color);
+
+    &:first-child {
+      border-top: 0;
+    }
+
+    > .row {
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      margin: 0;
+    }
+  }
+
+  // first column: date badge and location; second column: the entry
+  .list-group-item > .row > :first-child {
+    flex: 0 0 9.5rem;
+    max-width: 9.5rem;
+    padding: 0;
+    text-align: left;
+    transform: none; // the theme shifts this column up and left
+
+    .table-cv {
+      border-spacing: 0;
+    }
+
+    .table-cv td {
+      padding: 0;
+      text-align: left;
+    }
+
+    .location {
+      margin: 0.35rem 0 0;
+      font-size: 0.8rem;
+      line-height: 1.3;
+      text-align: left;
+      white-space: normal;
+    }
+  }
+
+  .list-group-item > .row > :last-child {
+    flex: 1 1 auto;
+    max-width: none;
+    margin-top: 0;
+    padding: 0 0 0 0.75rem;
+  }
+
+  .list-group-item h6 {
+    margin: 0 0 0.25rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .post .card .list-group-item > .row {
+    flex-wrap: wrap;
+  }
+
+  .post .card .list-group-item > .row > :first-child {
+    flex-basis: 100%;
+    max-width: 100%;
+    margin-bottom: 0.4rem;
+  }
+
+  .post .card .list-group-item > .row > :last-child {
+    padding-left: 0;
+  }
+}
+
+// Home page: strip of robot clips and stills
+.robot-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem 0.8rem;
+  margin: 1rem 0 0.5rem;
+  clear: both;
+
+  .robot-tile {
+    margin: 0;
+  }
+
+  video,
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 4px;
+    background: #101418;
+  }
+
+  figcaption {
+    margin-top: 0.4rem;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: var(--global-text-color);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .robot-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// Section heading written in a page's own Markdown (same marker as the theme's headings)
+.post article h2.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 2.5rem;
+  clear: both;
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 3px;
+    background: var(--lk-sky);
+  }
+}
+
+// Home page bio: keep the bullet list as one column beside the photo
+// instead of letting its last lines run underneath it
+.post > article > .clearfix > ul {
+  display: flow-root;
+}
+
+// Paper project pages (for example /orthobase/)
+.paper-head {
+  margin: 0.5rem 0 1.5rem;
+  text-align: center;
+
+  p {
+    margin: 0.2rem 0;
+  }
+
+  .paper-authors {
+    font-size: 1.15rem;
+    font-weight: 400;
+  }
+
+  .paper-affiliation,
+  .paper-status {
+    color: var(--global-text-color-light);
+  }
+
+  .paper-links {
+    margin-top: 0.9rem;
+
+    a {
+      display: inline-block;
+      margin: 0 0.2rem;
+      padding: 0.3rem 1.1rem;
+      border: 1px solid var(--global-text-color);
+      border-radius: 4px;
+      color: var(--global-text-color);
+      font-size: 0.9rem;
+      font-weight: 400;
+
+      &:hover {
+        border-color: var(--global-theme-color);
+        color: var(--global-theme-color);
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+.paper-fig {
+  margin: 1.5rem 0 2rem;
+
+  img {
+    display: block;
+    width: 100%;
+    border-radius: 4px;
+    background: #fff;
+  }
+
+  figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--global-text-color-light);
+  }
+
+  &.paper-fig-narrow {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+// Paper page: key facts, stop viewer and baseline comparison
+.paper-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0 0.5rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding-top: 0.7rem;
+    border-top: 3px solid var(--lk-sky);
+    font-size: 0.92rem;
+    line-height: 1.4;
+
+    &:nth-child(2) {
+      border-top-color: var(--lk-yellow);
+    }
+
+    &:nth-child(3) {
+      border-top-color: var(--lk-magenta);
+    }
+  }
+
+  strong {
+    display: block;
+    font-size: 1.7rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+}
+
+.ob-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-height: 2.1rem;
+  margin-bottom: 0.7rem;
+
+  button {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--global-text-color);
+    font: inherit;
+    font-size: 0.88rem;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--global-theme-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--global-theme-color);
+      outline-offset: 2px;
+    }
+
+    &[aria-pressed="true"] {
+      border-color: var(--global-theme-color);
+      background: var(--global-theme-color);
+      color: #fff;
+    }
+  }
+
+  .ob-ours-label {
+    align-self: center;
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+}
+
+.stop-viewer {
+  margin: 1rem 0 2rem;
+
+  video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+    background: #101418;
+  }
+}
+
+.ob-compare {
+  margin: 1rem 0 1.5rem;
+
+  .ob-panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+
+    figure {
+      margin: 0;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 760 / 804;
+      object-fit: contain;
+      border-radius: 4px;
+      background: #fff;
+    }
+  }
+
+  .ob-steps {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 0.9rem;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .ob-play {
+    flex: none;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid var(--global-text-color);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--global-text-color);
+    font: inherit;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+
+  .ob-slider {
+    flex: 1 1 auto;
+    accent-color: var(--global-theme-color);
+  }
+
+  .ob-step-label {
+    flex: none;
+    min-width: 7.5rem;
+    font-size: 0.88rem;
+    color: var(--global-text-color-light);
+  }
+
+  .ob-note {
+    margin: 0.7rem 0 0;
+    font-size: 0.88rem;
+    color: var(--global-text-color-light);
+  }
+}
+
+.paper-abstract {
+  margin: 0 0 2rem;
+
+  summary {
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  p {
+    margin-top: 0.7rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .paper-facts,
+  .ob-compare .ob-panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Project pages: award tag, video switcher and acknowledgment line
+.paper-award {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 3px;
+  background: var(--lk-yellow);
+  color: #101418;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.clip-viewer {
+  margin: 1rem 0 1.5rem;
+
+  iframe {
+    margin: 0;
+    max-width: none;
+  }
+}
+
+.post article .clip-viewer iframe {
+  max-width: none;
+  margin: 0;
+}
+
+.paper-ack {
+  margin-top: 2rem;
+  font-size: 0.88rem;
+  color: var(--global-text-color-light);
+}
