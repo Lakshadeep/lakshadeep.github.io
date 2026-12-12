@@ -1,0 +1,330 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> OrthoBaSe: Learning Base-Pose Sequences for Multi-Object Mobile Manipulation from Top-Down Orthographic Scene Projections | Lakshadeep Naik </title> <meta name="author" content="Lakshadeep Naik"> <meta name="description" content="Planning where a mobile manipulator should stop, and in which order, directly from top-down views of the scene."> <meta name="keywords" content="robotics, mobile manipulation, robot learning, reinforcement learning"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%A4%96&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://lakshadeep.github.io/orthobase/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Lakshadeep</span> Naik </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/research/">research </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/">teaching </a> </li> <li class="nav-item "> <a class="nav-link" href="/service/">service </a> </li> <li class="nav-item "> <a class="nav-link" href="/talks/">talks </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">cv </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">OrthoBaSe: Learning Base-Pose Sequences for Multi-Object Mobile Manipulation from Top-Down Orthographic Scene Projections</h1> <p class="post-description">Planning where a mobile manipulator should stop, and in which order, directly from top-down views of the scene.</p> </header> <article> <div class="paper-head"> <p class="paper-authors">Lakshadeep Naik, Adam Fischer, Daniel Duberg, Danica Kragic</p> <p class="paper-affiliation">Division of Robotics, Perception and Learning (RPL), KTH Royal Institute of Technology</p> <p class="paper-status">Under review</p> <p class="paper-links"> <a href="/assets/video/orthobase/orthobase.mp4">Full video (2 min)</a> <a href="#bibtex">BibTeX</a> </p> </div> <p>A mobile manipulator that has to pick up objects spread over several tables must decide <strong>where to stop and in which order</strong>. OrthoBaSe learns this directly from a top-down view of the scene: one network proposes where the robot could stand to grasp each object, and a second chooses which stop to make next.</p> <ul class="paper-facts"> <li> <strong>23 / 23</strong> real scenes completed, against 20 for expected-cost solvers</li> <li> <strong>1–3%</strong> above the minimum route cost over the candidate stops, when feasibility is known</li> <li> <strong>0.5 s</strong> to replan after every stop</li> </ul> <h2 id="follow-the-robot">Follow the robot</h2> <p>The plan below needs three stops for four cubes on two tables. Pick a stop to watch the robot drive there and grasp; it looks at the scene again and replans after each one.</p> <div class="stop-viewer" id="stop-viewer"> <div class="ob-tabs" role="group" aria-label="Stop"> <button type="button" data-stop="1" aria-pressed="true">Stop 1 · one cube</button> <button type="button" data-stop="2" aria-pressed="false">Stop 2 · one cube</button> <button type="button" data-stop="3" aria-pressed="false">Stop 3 · two cubes</button> </div> <video muted="" playsinline="" controls="" preload="metadata" poster="/assets/video/orthobase/stop1.jpg" src="/assets/video/orthobase/stop1.mp4"></video> </div> <h2 id="compare-with-baselines">Compare with baselines</h2> <p>Every method gets the same candidate stops and the same feasibility predictions. Choose a scene and a baseline to watch both plans unfold stop by stop; the numbered circles are stops in visiting order, and red arrows are failed grasp attempts.</p> <div class="ob-compare" id="ob-compare" data-base="/assets/img/orthobase/cmp/"> <div class="ob-tabs ob-scenes" role="group" aria-label="Scene"> <button type="button" data-scene="sim2" aria-pressed="true">Simulation · two tables</button> <button type="button" data-scene="sim1" aria-pressed="false">Simulation · one table</button> <button type="button" data-scene="real14" aria-pressed="false">Real scene A</button> <button type="button" data-scene="real07" aria-pressed="false">Real scene B</button> <button type="button" data-scene="real19" aria-pressed="false">Real scene C</button> </div> <div class="ob-panels"> <figure> <div class="ob-tabs ob-methods" role="group" aria-label="Baseline"> <button type="button" data-method="dist" aria-pressed="true">Min-distance</button> <button type="button" data-method="stops" aria-pressed="false">Min-stops</button> <button type="button" data-method="vlm" aria-pressed="false">VLM</button> </div> <img class="ob-left" alt="Plan of the selected baseline" src="/assets/img/orthobase/cmp/sim2/dist.jpg"> </figure> <figure> <div class="ob-tabs" aria-hidden="true"><span class="ob-ours-label">OrthoBaSe (ours)</span></div> <img class="ob-right" alt="Plan of OrthoBaSe" src="/assets/img/orthobase/cmp/sim2/ours.jpg"> </figure> </div> <div class="ob-steps"> <button type="button" class="ob-play">Play</button> <input type="range" class="ob-slider" min="0" max="1" step="1" value="1" aria-label="Step"> <span class="ob-step-label"></span> </div> <p class="ob-note"></p> </div> <p>In aggregate, OrthoBaSe fails fewer grasp attempts and needs fewer stops than the expected-cost solvers on real scenes, at the price of longer paths. Real scene C shows that trade-off.</p> <h2 id="how-it-works">How it works</h2> <figure class="paper-fig"> <img src="/assets/img/orthobase/overview.jpg" alt="Overview of the two stages on a scene with three objects over two decision steps" loading="lazy"> <figcaption><strong>Stage 1</strong> (an equivariant TransporterNet) predicts candidate base poses for each object from the top-down depth image, each with a calibrated probability that the grasp is feasible. <strong>Stage 2</strong> (a graph neural network trained with reinforcement learning) weighs travel cost, how many objects a stop covers and grasp confidence to pick the next stop. Both are trained only in simulation.</figcaption> </figure> <details class="paper-abstract"> <summary>Abstract</summary> <p>Mobile manipulators must decide where to position their base and in which order to grasp objects distributed across one or more workspaces. Existing sequential planners rely on explicit object poses and accurate feasibility estimates, whereas visual base-placement methods address a single manipulation goal. We present OrthoBaSe, a two-stage framework that plans base-pose sequences from top-down orthographic scene projections. OrthoBaSe separates where the robot can manipulate from where it should go next: an equivariant TransporterNet predicts object-conditioned candidate poses and calibrated manipulation-feasibility probabilities, and a graph-based reinforcement learning policy selects stops by reasoning about navigation cost, overlapping object coverage, and observed outcomes. With ground-truth feasibility, OrthoBaSe achieves navigation costs within 1–3% of the candidate-set minimum while using fewer stops. Under prediction and base-placement errors, its standard and robustness-aware variants trade navigation efficiency against failed attempts. In an offline evaluation on 23 real-scene reconstructions, OrthoBaSe completes all scenes versus 20 for expected-cost solvers, with half as many failed attempts and fewer stops, but longer paths. We also demonstrate closed-loop execution on a real robot. Our results show that manipulation-oriented base-pose sequencing can be learned directly from top-down orthographic scene projections.</p> </details> <h2 id="bibtex">BibTeX</h2> <div class="language-bibtex highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">@misc</span><span class="p">{</span><span class="nl">naik2026orthobase</span><span class="p">,</span>
+  <span class="na">title</span>  <span class="p">=</span> <span class="s">{OrthoBaSe: Learning Base-Pose Sequences for Multi-Object Mobile Manipulation from Top-Down Orthographic Scene Projections}</span><span class="p">,</span>
+  <span class="na">author</span> <span class="p">=</span> <span class="s">{Naik, Lakshadeep and Fischer, Adam and Duberg, Daniel and Kragic, Danica}</span><span class="p">,</span>
+  <span class="na">year</span>   <span class="p">=</span> <span class="s">{2026}</span><span class="p">,</span>
+  <span class="na">note</span>   <span class="p">=</span> <span class="s">{Under review}</span>
+<span class="p">}</span>
+</code></pre></div></div> <script>
+(function () {
+  function press(group, btn) {
+    group.querySelectorAll("button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+  }
+
+  // Follow the robot: one clip per stop, moving on to the next when a clip ends
+  var sv = document.getElementById("stop-viewer");
+  if (sv) {
+    var video = sv.querySelector("video");
+    var stopButtons = sv.querySelectorAll("button");
+    var dir = video.getAttribute("src").replace(/stop1\.mp4.*$/, "");
+    var showStop = function (n, autoplay) {
+      press(sv, sv.querySelector('button[data-stop="' + n + '"]'));
+      video.poster = dir + "stop" + n + ".jpg";
+      video.src = dir + "stop" + n + ".mp4";
+      video.dataset.stop = n;
+      if (autoplay) video.play();
+    };
+    video.dataset.stop = "1";
+    stopButtons.forEach(function (b) {
+      b.addEventListener("click", function () { showStop(b.dataset.stop, true); });
+    });
+    video.addEventListener("ended", function () {
+      var next = Number(video.dataset.stop) + 1;
+      if (next <= stopButtons.length) showStop(next, true);
+    });
+  }
+
+  // Baseline comparison. steps = number of step images per method (0 = final plan only)
+  var cmp = document.getElementById("ob-compare");
+  if (!cmp) return;
+  var scenes = {
+    sim2: { steps: { dist: 18, stops: 11, vlm: 9, ours: 8 }, note: "Ten objects on two tables with ten obstacles (simulation)." },
+    sim1: { steps: { dist: 4, stops: 4, vlm: 4, ours: 4 }, note: "Five objects on one table with five obstacles (simulation)." },
+    real14: { steps: { dist: 11, stops: 11, vlm: 7, ours: 6 }, note: "Five cubes on two tables (real scene). The feasibility predictions are confidently wrong at the lower table, and the expected-cost solvers use up their ten stops retrying there." },
+    real07: { steps: { dist: 6, stops: 6, vlm: 6, ours: 4 }, note: "Five cubes on two tables (real scene)." },
+    real19: { steps: { dist: 8, stops: 8, vlm: 6, ours: 5 }, note: "Five cubes on two tables (real scene). Here OrthoBaSe needs the fewest stops, but its route is the longest." }
+  };
+  var base = cmp.dataset.base;
+  var left = cmp.querySelector(".ob-left");
+  var right = cmp.querySelector(".ob-right");
+  var slider = cmp.querySelector(".ob-slider");
+  var stepsRow = cmp.querySelector(".ob-steps");
+  var label = cmp.querySelector(".ob-step-label");
+  var note = cmp.querySelector(".ob-note");
+  var play = cmp.querySelector(".ob-play");
+  var state = { scene: "sim2", method: "dist" };
+  var timer = null;
+
+  function file(method, count, step) {
+    if (!count || step >= count - 1) return base + state.scene + "/" + method + ".jpg";
+    var s = String(step);
+    return base + state.scene + "/" + method + "_s" + (s.length < 2 ? "0" + s : s) + ".jpg";
+  }
+
+  function render() {
+    var sc = scenes[state.scene];
+    note.textContent = sc.note;
+    if (sc.steps) {
+      var nl = sc.steps[state.method];
+      var nr = sc.steps.ours;
+      var last = Math.max(nl, nr) - 1;
+      slider.max = last;
+      if (Number(slider.value) > last) slider.value = last;
+      var v = Number(slider.value);
+      left.src = file(state.method, nl, v);
+      right.src = file("ours", nr, v);
+      label.textContent = v >= last ? "Finished plans" : "After " + v + (v === 1 ? " stop" : " stops");
+      stepsRow.hidden = false;
+    } else {
+      left.src = file(state.method, 0, 0);
+      right.src = file("ours", 0, 0);
+      stepsRow.hidden = true;
+    }
+  }
+
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+    play.textContent = "Play";
+  }
+
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function start() {
+    stop();
+    slider.value = 0;
+    render();
+    play.textContent = "Pause";
+    timer = setInterval(function () {
+      if (Number(slider.value) >= Number(slider.max)) { stop(); return; }
+      slider.value = Number(slider.value) + 1;
+      render();
+    }, 900);
+  }
+
+  // show the finished plans; animate unless the visitor prefers reduced motion
+  function reset(animate) {
+    stop();
+    slider.value = slider.max = 99;
+    render();
+    if (animate && !calm && scenes[state.scene].steps) start();
+  }
+
+  cmp.querySelectorAll(".ob-scenes button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.scene = b.dataset.scene;
+      press(cmp.querySelector(".ob-scenes"), b);
+      reset(true);
+    });
+  });
+  cmp.querySelectorAll(".ob-methods button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.method = b.dataset.method;
+      press(cmp.querySelector(".ob-methods"), b);
+      reset(true);
+    });
+  });
+  slider.addEventListener("input", function () { stop(); render(); });
+  play.addEventListener("click", function () {
+    if (timer) { stop(); return; }
+    start();
+  });
+  reset(false);
+  if ("IntersectionObserver" in window && !calm) {
+    var seen = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { seen.disconnect(); start(); }
+    }, { threshold: 0.6 });
+    seen.observe(cmp.querySelector(".ob-panels"));
+  }
+})();
+</script> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Lakshadeep Naik. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-research",
+          title: "research",
+          description: "Projects I have worked on, each with videos, code and the related papers.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/research/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "In reverse chronological order.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-teaching",
+          title: "teaching",
+          description: "Courses I have taught or assisted, and students I supervise.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/teaching/";
+          },
+        },{id: "nav-service",
+          title: "service",
+          description: "Reviewing and community work.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/service/";
+          },
+        },{id: "nav-talks",
+          title: "talks",
+          description: "Conference presentations, posters and invited talks.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/talks/";
+          },
+        },{id: "nav-cv",
+          title: "cv",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "projects-semantic-mapping-extension-for-openstreetmap-applied-to-indoor-robot-navigation",
+          title: 'Semantic mapping extension for OpenStreetMap applied to indoor robot navigation',
+          description: "Using digital navigation maps such as OpenStreetMap for robots that navigate inside buildings.",
+          section: "Projects",handler: () => {
+              window.location.href = "/research/2019-05-19-semantic-mapping-osm/";
+            },},{id: "projects-an-interactive-drink-serving-robot",
+          title: 'An interactive drink-serving robot',
+          description: "A service robot built to work in public spaces and at social events, and to be accepted by the people it serves.",
+          section: "Projects",handler: () => {
+              window.location.href = "/research/2021-02-15-drink-serving-robot/";
+            },},{id: "projects-distributed-agency-in-human-robot-interaction",
+          title: 'Distributed agency in human-robot interaction',
+          description: "A plant-watering robot designed as a small ship with a captain, to explore robots that are an ensemble of characters.",
+          section: "Projects",handler: () => {
+              window.location.href = "/research/2021-09-01-distributed-agency-in-hri/";
+            },},{id: "projects-multi-view-object-pose-distribution-tracking-for-pre-grasp-planning-on-mobile-robots",
+          title: 'Multi-view object pose distribution tracking for pre-grasp planning on mobile robots',
+          description: "Tracking where an object is, and how uncertain that is, while the robot is still far away.",
+          section: "Projects",handler: () => {
+              window.location.href = "/research/2021-09-15-multi-view-object-pose-tracking/";
+            },},{id: "projects-my-mm-multi-view-ycb-object-pose-tracking-dataset-for-mobile-manipulation",
+          title: 'MY-MM: Multi-view YCB object pose tracking dataset for Mobile Manipulation',
+          description: "A dataset for benchmarking object pose tracking while a mobile robot is still approaching the object.",
+          section: "Projects",handler: () => {
+              window.location.href = "/research/2023-11-30-ycb-mm-dataset/";
+            },},{id: "projects-pre-grasp-approaching-on-mobile-robots-a-pre-active-layered-approach",
+          title: 'Pre-grasp approaching on mobile robots: a pre-active layered approach',
+          description: "Choosing the base pose and arm configuration while the robot is still approaching, so that grasping takes less time.",
+          section: "Projects",handler: () => {
+              window.location.href = "/research/2023-12-17-pre-grasp-approaching/";
+            },},{id: "projects-basenet-a-learning-based-mobile-manipulator-base-pose-sequence-planning-for-pickup-tasks",
+          title: 'BaSeNet: A Learning-based Mobile Manipulator Base Pose Sequence Planning for Pickup Tasks',
+          description: "Learning where a mobile manipulator should stop, and in which order, to pick up a set of objects.",
+          section: "Projects",handler: () => {
+              window.location.href = "/research/2024-02-28-basenet/";
+            },},{id: "projects-orthobase-learning-base-pose-sequences-for-multi-object-mobile-manipulation-from-top-down-orthographic-scene-projections",
+          title: 'OrthoBaSe: Learning Base-Pose Sequences for Multi-Object Mobile Manipulation from Top-Down Orthographic Scene Projections...',
+          description: "Planning where a mobile manipulator should stop, and in which order, directly from top-down views of the scene.",
+          section: "Projects",handler: () => {
+              window.location.href = "/orthobase/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6C%61%6B%73%68%61%64%65%65%70.%6E%61%69%6B@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=aeqLx1YAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0000-0002-2614-8594", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/Lakshadeep", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/lakshadeepnaik", "_blank");
+        },
+      },{
+        id: 'social-researchgate',
+        title: 'ResearchGate',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.researchgate.net/profile/Lakshadeep-Naik/", "_blank");
+        },
+      },{
+        id: 'social-x',
+        title: 'X',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://twitter.com/LakshadeepN", "_blank");
+        },
+      },{
+        id: 'social-youtube',
+        title: 'YouTube',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://youtube.com/@lakshadeepnaik3339", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> </body> </html>

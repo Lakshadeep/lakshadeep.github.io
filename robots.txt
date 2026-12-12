@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://lakshadeep.github.io/sitemap.xml

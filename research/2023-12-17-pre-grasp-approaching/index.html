@@ -1,0 +1,198 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Pre-grasp approaching on mobile robots: a pre-active layered approach | Lakshadeep Naik </title> <meta name="author" content="Lakshadeep Naik"> <meta name="description" content="Choosing the base pose and arm configuration while the robot is still approaching, so that grasping takes less time."> <meta name="keywords" content="robotics, mobile manipulation, robot learning, reinforcement learning"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%A4%96&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://lakshadeep.github.io/research/2023-12-17-pre-grasp-approaching/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Lakshadeep</span> Naik </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item active"> <a class="nav-link" href="/research/">research <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/">teaching </a> </li> <li class="nav-item "> <a class="nav-link" href="/service/">service </a> </li> <li class="nav-item "> <a class="nav-link" href="/talks/">talks </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">cv </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Pre-grasp approaching on mobile robots: a pre-active layered approach</h1> <p class="post-description">Choosing the base pose and arm configuration while the robot is still approaching, so that grasping takes less time.</p> </header> <article> <div class="paper-head"> <p class="paper-authors">Lakshadeep Naik, Sinan Kalkan, Norbert Krüger</p> <p class="paper-affiliation">IEEE Robotics and Automation Letters (RA-L), 2024</p> <p class="paper-links"> <a href="https://portal.findresearcher.sdu.dk/files/253491726/RAL24-pre-grasp-approaching.pdf" rel="external nofollow noopener" target="_blank">Paper</a> <a href="https://doi.org/10.1109/LRA.2024.3358077" rel="external nofollow noopener" target="_blank">DOI</a> <a href="https://github.com/Lakshadeep/pre-grasp-approaching" rel="external nofollow noopener" target="_blank">Code</a> <a href="https://www.youtube.com/watch?v=e1W-owaG_I4" rel="external nofollow noopener" target="_blank">Video</a> <a href="#bibtex">BibTeX</a> </p> </div> <p>Mobile manipulation is usually done in two separate steps: drive, then grasp. This work lets the robot prepare the grasp <strong>while it is still approaching</strong>, by learning a suitable base pose and pre-grasp arm configuration even though the object’s pose is still uncertain.</p> <iframe src="https://www.youtube.com/embed/e1W-owaG_I4" title="Supplementary video for the RA-L paper" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe> <h2 id="how-it-works">How it works</h2> <ul> <li> <strong>Layered learning.</strong> A reinforcement learning policy first learns base poses for grasping, then pre-grasp arm configurations, which guides exploration and keeps learning sample-efficient.</li> <li> <strong>Dense rewards from what was already learned.</strong> A predictor network trained on the learned base poses provides dense rewards that speed up learning of the arm configuration.</li> </ul> <details class="paper-abstract"> <summary>Abstract</summary> <p>In Mobile Manipulation (MM), navigation and manipulation are generally solved as subsequent disjoint tasks. Combined optimization of navigation and manipulation costs can improve the time efficiency of MM. However, this is challenging as precise object pose estimates, which are necessary for such combined optimization, are often not available until the later stages of MM. Moreover, optimizing navigation and manipulation costs with conventional planning methods using uncertain object pose estimates can lead to failures and hence requires re-planning. Hence, in the presence of object pose uncertainty, pre-active approaches are preferred. We propose a pre-active approach for determining the base pose and pre-grasp manipulator configuration to improve the time efficiency of MM. We devise a Reinforcement Learning (RL) based solution that learns suitable base poses for grasping and pre-grasp manipulator configurations using layered learning that guides exploration and enables sample-efficient learning. Further, we accelerate learning of pre-grasp manipulator configurations by providing dense rewards using a predictor network trained on previously learned base poses for grasping.</p> </details> <h2 id="bibtex">BibTeX</h2> <div class="language-bibtex highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">@article</span><span class="p">{</span><span class="nl">naik2024pregrasp</span><span class="p">,</span>
+  <span class="na">title</span>   <span class="p">=</span> <span class="s">{Pre-grasp approaching on mobile robots: a pre-active layered approach}</span><span class="p">,</span>
+  <span class="na">author</span>  <span class="p">=</span> <span class="s">{Naik, Lakshadeep and Kalkan, Sinan and Kr{\"u}ger, Norbert}</span><span class="p">,</span>
+  <span class="na">journal</span> <span class="p">=</span> <span class="s">{IEEE Robotics and Automation Letters}</span><span class="p">,</span>
+  <span class="na">year</span>    <span class="p">=</span> <span class="s">{2024}</span><span class="p">,</span>
+  <span class="na">doi</span>     <span class="p">=</span> <span class="s">{10.1109/LRA.2024.3358077}</span>
+<span class="p">}</span>
+</code></pre></div></div> <p class="paper-ack">This research was supported by the Innovation Fund Denmark in the context of the FacilityCobot project.</p> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Lakshadeep Naik. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-research",
+          title: "research",
+          description: "Projects I have worked on, each with videos, code and the related papers.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/research/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "In reverse chronological order.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-teaching",
+          title: "teaching",
+          description: "Courses I have taught or assisted, and students I supervise.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/teaching/";
+          },
+        },{id: "nav-service",
+          title: "service",
+          description: "Reviewing and community work.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/service/";
+          },
+        },{id: "nav-talks",
+          title: "talks",
+          description: "Conference presentations, posters and invited talks.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/talks/";
+          },
+        },{id: "nav-cv",
+          title: "cv",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "projects-semantic-mapping-extension-for-openstreetmap-applied-to-indoor-robot-navigation",
+          title: 'Semantic mapping extension for OpenStreetMap applied to indoor robot navigation',
+          description: "Using digital navigation maps such as OpenStreetMap for robots that navigate inside buildings.",
+          section: "Projects",handler: () => {
+              window.location.href = "/research/2019-05-19-semantic-mapping-osm/";
+            },},{id: "projects-an-interactive-drink-serving-robot",
+          title: 'An interactive drink-serving robot',
+          description: "A service robot built to work in public spaces and at social events, and to be accepted by the people it serves.",
+          section: "Projects",handler: () => {
+              window.location.href = "/research/2021-02-15-drink-serving-robot/";
+            },},{id: "projects-distributed-agency-in-human-robot-interaction",
+          title: 'Distributed agency in human-robot interaction',
+          description: "A plant-watering robot designed as a small ship with a captain, to explore robots that are an ensemble of characters.",
+          section: "Projects",handler: () => {
+              window.location.href = "/research/2021-09-01-distributed-agency-in-hri/";
+            },},{id: "projects-multi-view-object-pose-distribution-tracking-for-pre-grasp-planning-on-mobile-robots",
+          title: 'Multi-view object pose distribution tracking for pre-grasp planning on mobile robots',
+          description: "Tracking where an object is, and how uncertain that is, while the robot is still far away.",
+          section: "Projects",handler: () => {
+              window.location.href = "/research/2021-09-15-multi-view-object-pose-tracking/";
+            },},{id: "projects-my-mm-multi-view-ycb-object-pose-tracking-dataset-for-mobile-manipulation",
+          title: 'MY-MM: Multi-view YCB object pose tracking dataset for Mobile Manipulation',
+          description: "A dataset for benchmarking object pose tracking while a mobile robot is still approaching the object.",
+          section: "Projects",handler: () => {
+              window.location.href = "/research/2023-11-30-ycb-mm-dataset/";
+            },},{id: "projects-pre-grasp-approaching-on-mobile-robots-a-pre-active-layered-approach",
+          title: 'Pre-grasp approaching on mobile robots: a pre-active layered approach',
+          description: "Choosing the base pose and arm configuration while the robot is still approaching, so that grasping takes less time.",
+          section: "Projects",handler: () => {
+              window.location.href = "/research/2023-12-17-pre-grasp-approaching/";
+            },},{id: "projects-basenet-a-learning-based-mobile-manipulator-base-pose-sequence-planning-for-pickup-tasks",
+          title: 'BaSeNet: A Learning-based Mobile Manipulator Base Pose Sequence Planning for Pickup Tasks',
+          description: "Learning where a mobile manipulator should stop, and in which order, to pick up a set of objects.",
+          section: "Projects",handler: () => {
+              window.location.href = "/research/2024-02-28-basenet/";
+            },},{id: "projects-orthobase-learning-base-pose-sequences-for-multi-object-mobile-manipulation-from-top-down-orthographic-scene-projections",
+          title: 'OrthoBaSe: Learning Base-Pose Sequences for Multi-Object Mobile Manipulation from Top-Down Orthographic Scene Projections...',
+          description: "Planning where a mobile manipulator should stop, and in which order, directly from top-down views of the scene.",
+          section: "Projects",handler: () => {
+              window.location.href = "/orthobase/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%6C%61%6B%73%68%61%64%65%65%70.%6E%61%69%6B@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=aeqLx1YAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0000-0002-2614-8594", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/Lakshadeep", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/lakshadeepnaik", "_blank");
+        },
+      },{
+        id: 'social-researchgate',
+        title: 'ResearchGate',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.researchgate.net/profile/Lakshadeep-Naik/", "_blank");
+        },
+      },{
+        id: 'social-x',
+        title: 'X',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://twitter.com/LakshadeepN", "_blank");
+        },
+      },{
+        id: 'social-youtube',
+        title: 'YouTube',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://youtube.com/@lakshadeepnaik3339", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> </body> </html>
