@@ -1,6 +1,6 @@
 ---
 layout: page
-title: "OrthoBaSe: Learning Base-Pose Sequences for Multi-Object Mobile Manipulation from Top-Down Orthographic Scene Projections"
+title: "OrthoBaSe: base-pose sequences from top-down views"
 description: "Planning where a mobile manipulator should stop, and in which order, directly from top-down views of the scene."
 img: assets/img/orthobase/card.jpg
 importance: 0
@@ -8,14 +8,15 @@ permalink: /orthobase/
 ---
 
 <div class="paper-head">
+<p class="paper-title">OrthoBaSe: Learning Base-Pose Sequences for Multi-Object Mobile Manipulation from Top-Down Orthographic Scene Projections</p>
 <p class="paper-authors">Lakshadeep Naik, Adam Fischer, Daniel Duberg, Danica Kragic</p>
-<p class="paper-affiliation">Division of Robotics, Perception and Learning (RPL), KTH Royal Institute of Technology</p>
-<p class="paper-status">Under review</p>
+<p class="paper-affiliation">Department of Robotics, Perception and Learning (RPL), KTH Royal Institute of Technology</p>
+<p class="paper-status">arXiv preprint, 2026</p>
 <p class="paper-links">
+<a href="https://arxiv.org/abs/2612.20144">Paper (arXiv)</a>
 <a href="{{ '/assets/video/orthobase/orthobase.mp4' | relative_url }}">Full video (2 min)</a>
 <a href="#bibtex">BibTeX</a>
 <!-- Add when available:
-<a href="PAPER_URL">Paper</a>
 <a href="CODE_URL">Code</a>
 -->
 </p>
@@ -94,11 +95,11 @@ In aggregate, OrthoBaSe fails fewer grasp attempts and needs fewer stops than th
 {: #bibtex}
 
 ```bibtex
-@misc{naik2026orthobase,
-  title  = {OrthoBaSe: Learning Base-Pose Sequences for Multi-Object Mobile Manipulation from Top-Down Orthographic Scene Projections},
-  author = {Naik, Lakshadeep and Fischer, Adam and Duberg, Daniel and Kragic, Danica},
-  year   = {2026},
-  note   = {Under review}
+@article{naik2026orthobase,
+  title   = {OrthoBaSe: Learning Base-Pose Sequences for Multi-Object Mobile Manipulation from Top-Down Orthographic Scene Projections},
+  author  = {Naik, Lakshadeep and Fischer, Adam and Duberg, Daniel and Kragic, Danica},
+  journal = {arXiv preprint arXiv:2612.20144},
+  year    = {2026}
 }
 ```
 

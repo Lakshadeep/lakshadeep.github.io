@@ -1,6 +1,6 @@
 ---
 layout: page
-title: "Semantic mapping extension for OpenStreetMap applied to indoor robot navigation"
+title: "OpenStreetMap for indoor robot navigation"
 description: "Using digital navigation maps such as OpenStreetMap for robots that navigate inside buildings."
 img: assets/img/osm-icra19.jpeg
 importance: 7
@@ -8,6 +8,7 @@ permalink: /research/2019-05-19-semantic-mapping-osm/
 ---
 
 <div class="paper-head">
+<p class="paper-title">Semantic mapping extension for OpenStreetMap applied to indoor robot navigation</p>
 <p class="paper-authors">Lakshadeep Naik, Sebastian Blumenthal, Nico Huebel, Herman Bruyninckx, Erwin Prassler</p>
 <p class="paper-affiliation">IEEE International Conference on Robotics and Automation (ICRA), 2019</p>
 <p class="paper-links">

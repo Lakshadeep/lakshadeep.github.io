@@ -1,6 +1,6 @@
 ---
 layout: page
-title: "Pre-grasp approaching on mobile robots: a pre-active layered approach"
+title: "Pre-grasp approaching on mobile robots"
 description: "Choosing the base pose and arm configuration while the robot is still approaching, so that grasping takes less time."
 img: assets/img/ral-pre-grasp.jpg
 importance: 2
@@ -8,6 +8,7 @@ permalink: /research/2023-12-17-pre-grasp-approaching/
 ---
 
 <div class="paper-head">
+<p class="paper-title">Pre-grasp approaching on mobile robots: a pre-active layered approach</p>
 <p class="paper-authors">Lakshadeep Naik, Sinan Kalkan, Norbert Krüger</p>
 <p class="paper-affiliation">IEEE Robotics and Automation Letters (RA-L), 2024</p>
 <p class="paper-links">

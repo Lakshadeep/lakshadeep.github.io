@@ -379,6 +379,14 @@ footer.sticky-bottom {
     margin: 0.2rem 0;
   }
 
+  .paper-title {
+    max-width: 44rem;
+    margin: 0 auto 0.7rem;
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
   .paper-authors {
     font-size: 1.15rem;
     font-weight: 400;

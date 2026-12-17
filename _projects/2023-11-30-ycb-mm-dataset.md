@@ -1,6 +1,6 @@
 ---
 layout: page
-title: "MY-MM: Multi-view YCB object pose tracking dataset for Mobile Manipulation"
+title: "MY-MM: multi-view pose tracking dataset"
 description: "A dataset for benchmarking object pose tracking while a mobile robot is still approaching the object."
 img: assets/img/mymm-dataset.jpg
 importance: 3
@@ -8,6 +8,7 @@ permalink: /research/2023-11-30-ycb-mm-dataset/
 ---
 
 <div class="paper-head">
+<p class="paper-title">MY-MM: Multi-view YCB object pose tracking dataset for Mobile Manipulation</p>
 <p class="paper-authors">Lakshadeep Naik, Thorbjørn Mosekjær Iversen, Jakob Wilm, Norbert Krüger</p>
 <p class="paper-affiliation">Described in our article in Frontiers in Robotics and AI, 2026</p>
 <p class="paper-links">

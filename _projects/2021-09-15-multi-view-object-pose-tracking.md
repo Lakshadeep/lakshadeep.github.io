@@ -1,6 +1,6 @@
 ---
 layout: page
-title: "Multi-view object pose distribution tracking for pre-grasp planning on mobile robots"
+title: "Multi-view object pose tracking"
 description: "Tracking where an object is, and how uncertain that is, while the robot is still far away."
 img: assets/img/multi-view-track.jpg
 importance: 4
@@ -8,6 +8,7 @@ permalink: /research/2021-09-15-multi-view-object-pose-tracking/
 ---
 
 <div class="paper-head">
+<p class="paper-title">Multi-view object pose distribution tracking for pre-grasp planning on mobile robots</p>
 <p class="paper-authors">Lakshadeep Naik, Thorbjørn Mosekjær Iversen, Aljaz Kramberger, Jakob Wilm, Norbert Krüger</p>
 <p class="paper-affiliation">IEEE International Conference on Robotics and Automation (ICRA), 2022</p>
 <p class="paper-status"><span class="paper-award">Outstanding Manipulation Paper finalist</span></p>
